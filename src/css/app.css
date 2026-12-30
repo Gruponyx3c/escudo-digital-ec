@@ -1,0 +1,1316 @@
+/* ============================================================================
+   ESCUDO DIGITAL ECUADOR — Arquitectura Tipográfica «Latitud 0 · Mitad del Mundo»
+   Cero emojis, cero plantillas genéricas, ritmo monumental y máxima legibilidad.
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--base-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Sutil trama mineral de papel calizo (desactivada en alto contraste e impresión) */
+body:not(.high-contrast-dark) {
+  background-image: linear-gradient(to right, rgba(20, 19, 17, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 14px; }
+.mt-4 { margin-top: 22px; }
+.mb-0 { margin-bottom: 0; }
+.mb-3 { margin-bottom: 14px; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 16px;
+  font-weight: 700;
+  z-index: 200;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  outline: 2px solid var(--ec-gold);
+}
+
+/* ============================================================================
+   1. FILETE TRICOLOR CONSTITUCIONAL (2:1:1) Y BANDA DE COORDENADAS
+   ============================================================================ */
+.tricolor-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  height: 5px;
+  width: 100%;
+}
+
+.tri-gold { background: var(--ec-gold); }
+.tri-blue { background: var(--ec-blue); }
+.tri-red { background: var(--ec-red); }
+
+.coord-strip {
+  background: var(--paper-elevated);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.coord-strip-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coord-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--ec-green);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* ============================================================================
+   2. MASTHEAD ARQUITECTÓNICO (Logo real ONYXGROUP + Controles inclusivos)
+   ============================================================================ */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.masthead-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-owl {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+body.high-contrast-dark .brand-owl {
+  filter: brightness(0) invert(1);
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.util-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  padding: 8px 13px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 38px;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.util-btn:hover {
+  background: var(--paper-tint);
+}
+
+.util-btn[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.util-btn:focus-visible {
+  outline: 2px solid var(--ec-blue);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   3. CONTENEDOR Y HERO MONUMENTAL «MITAD DEL MUNDO»
+   ============================================================================ */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+
+@media (max-width: 639px) {
+  .coord-strip-inner,
+  .masthead-inner,
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .container {
+    padding-top: 24px;
+  }
+}
+
+.monument-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 860px) {
+  .monument-hero {
+    grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+    gap: 44px;
+  }
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.hero-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.4vw, 4.15rem);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.hero-display em {
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--ec-gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.hero-lead {
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  line-height: 1.6;
+}
+
+/* Placa Arquitectónica Mitad del Mundo (geometría escalonada pura en CSS) */
+.obelisk-plaque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.obelisk-cap-1 {
+  width: 28%;
+  height: 6px;
+  background: var(--rule-strong);
+}
+
+.obelisk-cap-2 {
+  width: 52%;
+  height: 6px;
+  border: 1.5px solid var(--rule-strong);
+  border-bottom: none;
+  background: var(--paper-elevated);
+}
+
+.obelisk-cap-3 {
+  width: 78%;
+  height: 7px;
+  border: 1.5px solid var(--rule-strong);
+  border-bottom: none;
+  background: var(--paper-card);
+}
+
+.obelisk-body {
+  width: 100%;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-card);
+  padding: 20px 22px;
+}
+
+.obelisk-lat {
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.obelisk-lat-unit {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--ec-gold);
+  font-weight: 800;
+}
+
+.obelisk-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  padding-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.obelisk-meta strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+/* ============================================================================
+   4. EJE ECUATORIAL (REGLA DE GRADOS — DIVISOR HEMISFERIO NORTE / SUR)
+   ============================================================================ */
+.equator-ruler {
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.equator-center {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ============================================================================
+   5. 5 ESTACIONES ECUATORIALES (NAVEGACIÓN ARQUITECTÓNICA SIN CAJAS SUELTAS)
+   ============================================================================ */
+.stations-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-card);
+  margin-bottom: 30px;
+}
+
+@media (min-width: 640px) {
+  .stations-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .stations-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.station-btn {
+  appearance: none;
+  text-align: left;
+  background: var(--paper-card);
+  color: var(--ink);
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 16px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+@media (min-width: 640px) {
+  .station-btn {
+    border-right: 1px solid var(--rule);
+  }
+}
+
+@media (min-width: 960px) {
+  .station-btn {
+    border-bottom: none;
+  }
+  .station-btn:last-child {
+    border-right: none;
+  }
+}
+
+.station-btn:hover {
+  background: var(--paper-tint);
+}
+
+.station-btn:focus-visible {
+  outline: 2px solid var(--ec-blue);
+  outline-offset: -3px;
+}
+
+.station-btn[aria-selected="true"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.station-btn.station-panic {
+  border-top: 4px solid var(--ec-red);
+}
+
+.station-btn.station-leaks {
+  border-top: 4px solid var(--ec-gold);
+}
+
+.station-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.station-btn[aria-selected="true"] .station-num {
+  color: var(--ec-gold);
+  opacity: 1;
+}
+
+.station-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  display: block;
+}
+
+.station-desc {
+  font-size: 0.82rem;
+  opacity: 0.78;
+  display: block;
+}
+
+.tab-panel {
+  display: none;
+  animation: reveal 0.2s var(--ease);
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================================
+   6. ESTACIÓN 01 · VERIFICADOR CIUDADANO + FICHA TÉCNICA DESPLEGABLE
+   ============================================================================ */
+.surface-ledger {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-strong);
+  padding: 26px;
+}
+
+@media (max-width: 639px) {
+  .surface-ledger { padding: 18px 16px; }
+}
+
+label.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.scanner-input {
+  width: 100%;
+  min-height: 136px;
+  border: none;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule-strong);
+  background: var(--paper-elevated);
+  padding: 16px;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.scanner-input:focus {
+  outline: none;
+  background: var(--paper-card);
+  border-bottom-color: var(--ec-blue);
+}
+
+textarea,
+input[type="text"],
+input[type="datetime-local"],
+input[type="search"],
+select {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  padding: 11px 12px;
+  border: 1.5px solid var(--rule-mid);
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+select {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.textarea-sans {
+  font-family: var(--font-sans);
+  min-height: 150px;
+  line-height: 1.58;
+}
+
+.input-narrow {
+  max-width: 320px;
+}
+
+input[type="search"].editorial-search {
+  border: none;
+  border-bottom: 2px solid var(--rule-strong);
+  background: transparent;
+  padding: 12px 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--rule-strong);
+}
+
+/* Botones de precisión (objetivos táctiles generosos >= 48px) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  appearance: none;
+  border: 1.5px solid var(--rule-strong);
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: var(--paper-card);
+  color: var(--ink);
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--paper-tint);
+}
+
+.btn-primary {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn-danger {
+  background: var(--ec-red);
+  border-color: var(--ec-red);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--paper-tint);
+  color: var(--ink);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.76rem;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.specimens-strip {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.specimens-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.specimen-link {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule-mid);
+  padding: 3px 0;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.specimen-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--rule-strong);
+}
+
+.inline-notice {
+  display: none;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-left: 3px solid var(--rule-strong);
+  background: var(--paper-tint);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.inline-notice.show {
+  display: block;
+}
+
+/* ============================================================================
+   7. VEREDICTO DUAL (LENGUAJE CIUDADANO PRIMERO + DOSSIER TÉCNICO)
+   ============================================================================ */
+.verdict-monument {
+  margin-top: 28px;
+  border: 2px solid var(--rule-strong);
+  background: var(--paper-card);
+  padding: 28px;
+}
+
+.verdict-monument.verdict-critico,
+.verdict-monument.verdict-alto {
+  border-color: var(--ec-red);
+  border-left: 10px solid var(--ec-red);
+}
+
+.verdict-monument.verdict-precaucion {
+  border-left: 10px solid var(--ec-gold);
+}
+
+.verdict-monument.verdict-bajo {
+  border-color: var(--ec-blue);
+  border-left: 10px solid var(--ec-blue);
+}
+
+.verdict-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 760px) {
+  .verdict-header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.verdict-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.verdict-critico .verdict-kicker,
+.verdict-alto .verdict-kicker { color: var(--ec-red); }
+.verdict-bajo .verdict-kicker { color: var(--ec-blue); }
+
+.verdict-word {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.verdict-score-block {
+  text-align: left;
+}
+
+@media (min-width: 760px) {
+  .verdict-score-block { text-align: right; }
+}
+
+.verdict-score-num {
+  font-family: var(--font-mono);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.verdict-critico .verdict-score-num,
+.verdict-alto .verdict-score-num { color: var(--ec-red); }
+.verdict-bajo .verdict-score-num { color: var(--ec-blue); }
+
+.risk-meter-ticks {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+  height: 8px;
+  max-width: 380px;
+  margin-top: 14px;
+}
+
+.risk-tick { background: var(--rule); }
+.risk-tick.filled { background: var(--rule-strong); }
+.verdict-critico .risk-tick.filled,
+.verdict-alto .risk-tick.filled { background: var(--ec-red); }
+.verdict-bajo .risk-tick.filled { background: var(--ec-blue); }
+
+/* Bloque ciudadano: 3 pasos simples + voz */
+.citizen-guidance {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 820px) {
+  .citizen-guidance {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+.guidance-subhead {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.plain-reasons {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.plain-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.plain-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.step-box-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 32px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Detalles técnicos plegables (cero ruido para público general, total rigor para técnicos) */
+.tech-details-drawer {
+  margin-top: 22px;
+  border-top: 1.5px solid var(--rule-strong);
+  padding-top: 16px;
+}
+
+.tech-details-drawer summary {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.tech-details-drawer summary::-webkit-details-marker { display: none; }
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+@media (min-width: 860px) {
+  .dossier-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0;
+  }
+  .dossier-col-left {
+    padding-right: 32px;
+    border-right: 1px solid var(--rule);
+  }
+  .dossier-col-right {
+    padding-left: 32px;
+  }
+}
+
+.signal-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.signal-row:first-child { border-top: none; padding-top: 0; }
+.signal-index { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted); }
+.signal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.signal-code { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; border-bottom: 1.5px solid var(--rule-strong); }
+.signal-points { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; }
+
+table.tech-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+table.tech-table tr { border-top: 1px solid var(--rule); }
+table.tech-table tr:first-child { border-top: none; }
+table.tech-table th, table.tech-table td { padding: 8px 0; text-align: left; vertical-align: top; word-break: break-word; }
+table.tech-table th { width: 42%; padding-right: 10px; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+.domain-check-results { margin-top: 12px; border-top: 1px solid var(--rule); }
+.domain-check-item { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.84rem; }
+.domain-check-item h3 { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px; }
+
+.canvas-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  background: var(--paper-tint);
+  padding: 20px;
+  border: 1px solid var(--rule-strong);
+}
+
+#warningCanvas {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  background: #ffffff;
+  display: block;
+}
+
+/* ============================================================================
+   8. ESTACIÓN 02 · MODO PÁNICO (3 PREGUNTAS SÍ / NO)
+   ============================================================================ */
+.panic-stage {
+  background: var(--paper-card);
+  border: 2px solid var(--rule-strong);
+  border-top: 6px solid var(--ec-red);
+  padding: 32px 28px;
+}
+
+.panic-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.16;
+  margin: 14px 0 26px;
+  max-width: 30ch;
+}
+
+.panic-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 2px solid var(--rule-strong);
+  max-width: 560px;
+}
+
+.panic-choice {
+  appearance: none;
+  border: none;
+  padding: 26px 18px;
+  background: var(--paper-card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.14s var(--ease), color 0.14s var(--ease);
+}
+
+.panic-choice:first-child { border-right: 2px solid var(--rule-strong); }
+.panic-choice.choice-yes:hover { background: var(--ec-red); color: #ffffff; }
+.panic-choice.choice-no:hover { background: var(--black); color: var(--white); }
+
+/* ============================================================================
+   9. ESTACIÓN 03 · PORTALES OFICIALES, BOLETÍN DIGERCIC Y PLAN ANTI-SUPLANTACIÓN
+   ============================================================================ */
+.bulletin {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-strong);
+  border-top: 4px solid var(--ec-blue);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule-strong);
+  padding: 2px 8px;
+}
+
+.tag-inverted {
+  background: var(--black);
+  color: var(--white);
+}
+
+.bulletin-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin: 8px 0 6px;
+}
+
+.status-matrix {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--rule-strong);
+  margin: 18px 0 14px;
+}
+
+@media (min-width: 720px) {
+  .status-matrix { grid-template-columns: repeat(3, 1fr); }
+}
+
+.status-cell { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 720px) {
+  .status-cell { padding: 16px 18px 16px 0; border-bottom: none; border-right: 1px solid var(--rule); }
+  .status-cell + .status-cell { padding-left: 18px; }
+  .status-cell:last-child { border-right: none; padding-right: 0; }
+}
+
+.status-cell-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+
+.filter-pills { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--rule); margin-top: 12px; }
+.pill-btn {
+  appearance: none; background: transparent; border: none; border-bottom: 2px solid transparent;
+  padding: 8px 0; margin-bottom: -1px; font-family: var(--font-mono); font-size: 0.74rem;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); cursor: pointer;
+}
+.pill-btn:hover { color: var(--ink); }
+.pill-btn.active { color: var(--ink); border-bottom-color: var(--rule-strong); }
+
+.dir-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1.5px solid var(--rule-strong);
+  background: var(--paper-card);
+  margin-top: 18px;
+}
+
+@media (min-width: 720px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+.dir-entry { padding: 20px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 720px) { .dir-entry:nth-child(odd) { border-right: 1px solid var(--rule); } }
+.dir-entry-top { display: flex; justify-content: space-between; align-items: center; }
+.dir-entry-title { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+.dir-domain { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--ec-blue); background: var(--paper-elevated); padding: 4px 8px; align-self: flex-start; border: 1px solid var(--rule); word-break: break-word; }
+
+/* Checklist anti-suplantación */
+.editorial-block { padding-top: 30px; margin-top: 38px; border-top: 1.5px solid var(--rule-strong); }
+.block-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.block-title { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+
+.progress-spread {
+  display: grid; grid-template-columns: 1fr; gap: 16px;
+  background: var(--paper-card); border: 1.5px solid var(--rule-strong); padding: 20px; margin-bottom: 22px;
+}
+@media (min-width: 720px) { .progress-spread { grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; } }
+.progress-big { font-family: var(--font-mono); font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.progress-bar { width: 100%; height: 6px; appearance: none; border: none; background: var(--rule); display: block; margin-top: 8px; }
+.progress-bar::-webkit-progress-bar { background: var(--rule); }
+.progress-bar::-webkit-progress-value { background: var(--rule-strong); }
+.progress-bar::-moz-progress-bar { background: var(--rule-strong); }
+
+.check-chapter { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 780px) { .check-chapter { grid-template-columns: 230px 1fr; gap: 32px; } }
+.check-chapter-num { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+.check-chapter-title { font-weight: 800; font-size: 0.96rem; }
+.check-item { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; border-top: 1px solid var(--rule); cursor: pointer; }
+.check-item:first-child { border-top: none; padding-top: 0; }
+.check-item input[type="checkbox"] { appearance: none; width: 20px; height: 20px; margin-top: 2px; border: 1.5px solid var(--rule-strong); background: var(--paper-card); flex-shrink: 0; cursor: pointer; position: relative; }
+.check-item input[type="checkbox"]:checked { background: var(--black); }
+.check-item input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 5px; top: 2px; width: 6px; height: 11px; border: solid var(--white); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.check-item.done .check-text { text-decoration: line-through; color: var(--ink-muted); }
+
+/* ============================================================================
+   10. ESTACIÓN 04 · LOPDP 2026, MOTOR JSON Y COLABORADORES
+   ============================================================================ */
+.countdown-spread {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+  background: var(--paper-card); border: 1.5px solid var(--rule-strong); border-left: 8px solid var(--ec-gold);
+  padding: 26px; margin-bottom: 28px;
+}
+
+.countdown-number { font-family: var(--font-mono); font-size: clamp(3.2rem, 6.5vw, 4.8rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; }
+.countdown-unit { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin-top: 6px; text-align: right; }
+
+.timeline-grid { display: grid; grid-template-columns: 1fr; border: 1.5px solid var(--rule-strong); background: var(--paper-card); margin-top: 18px; }
+@media (min-width: 720px) { .timeline-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .timeline-grid { grid-template-columns: repeat(4, 1fr); } }
+.timeline-cell { padding: 18px; border-bottom: 1px solid var(--rule); }
+@media (min-width: 980px) { .timeline-cell { border-bottom: none; border-right: 1px solid var(--rule); } .timeline-cell:last-child { border-right: none; } }
+.timeline-badge { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; color: var(--ec-blue); margin-bottom: 6px; }
+.timeline-label { font-size: 0.82rem; color: var(--ink-secondary); margin-bottom: 8px; }
+.timeline-value { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 800; }
+
+.notice-form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+@media (min-width: 680px) { .notice-form-grid { grid-template-columns: repeat(2, 1fr); } }
+pre.code-block { background: #121110; color: #f4f1ea; padding: 20px; font-family: var(--font-mono); font-size: 0.78rem; overflow-x: auto; max-height: 360px; line-height: 1.55; white-space: pre; }
+
+/* Radar semanal Ecuador + Historial */
+.radar-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 14px; }
+@media (min-width: 760px) { .radar-grid { grid-template-columns: repeat(3, 1fr); } }
+.radar-item { background: var(--paper-card); border: 1px solid var(--rule); border-left: 4px solid var(--ec-gold); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.radar-kicker { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; color: var(--ec-red); text-transform: uppercase; }
+
+.history-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 0.85rem; }
+.history-row:first-child { border-top: none; }
+.history-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); text-align: right; }
+
+/* Pie editorial */
+.footer { border-top: 2px solid var(--rule-strong); padding: 24px; background: var(--paper-elevated); }
+.footer-inner { max-width: var(--container-max); margin: 0 auto; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-muted); }
+
+/* ============================================================================
+   11. SUB-TABS, FUGAS DE DATOS, EMERGENCIA «YA CAÍ», FORENSE Y ESCUELA
+   ============================================================================ */
+.sub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  margin-bottom: 24px;
+}
+
+.sub-tab-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 0;
+  margin-bottom: -1.5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.sub-tab-btn:hover { color: var(--ink); }
+.sub-tab-btn.active { color: var(--ink); border-bottom-color: var(--rule-strong); }
+
+.section-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3vw, 1.88rem);
+  font-weight: 400;
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  padding: 11px 12px;
+  border: 1.5px solid var(--rule-mid);
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--rule-strong);
+}
+
+.two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; gap: 30px; } }
+.two-col-start { align-items: start; }
+.btn-file-label { cursor: pointer; }
+
+.pii-alert {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--ec-gold);
+  border-left: 6px solid var(--ec-gold);
+  background: var(--paper-elevated);
+  font-size: 0.88rem;
+}
+
+.privacy-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule-mid);
+  border-left: 4px solid var(--ec-blue);
+  background: var(--paper-elevated);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.verdict-monument.verdict-flush { margin-top: 0; }
+.verdict-monument.verdict-ok { border-color: var(--ec-green); border-left: 10px solid var(--ec-green); }
+.verdict-ok .verdict-kicker, .verdict-ok .verdict-score-num { color: var(--ec-green); }
+
+/* Estación 02 · Ya caí */
+.check-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 20px; }
+@media (min-width: 720px) { .check-grid { grid-template-columns: repeat(2, 1fr); } }
+.check-card {
+  display: flex; align-items: flex-start; gap: 12px;
+  border: 1.5px solid var(--rule-strong); padding: 14px;
+  background: var(--paper-elevated); cursor: pointer; font-weight: 700;
+}
+.check-card input[type="checkbox"] {
+  appearance: none; width: 20px; height: 20px;
+  border: 1.5px solid var(--rule-strong); background: var(--paper-card);
+  flex-shrink: 0; margin-top: 2px; position: relative; cursor: pointer;
+}
+.check-card input[type="checkbox"]:checked { background: var(--ec-red); border-color: var(--ec-red); }
+.check-card input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 5px; top: 2px; width: 6px; height: 11px;
+  border: solid #ffffff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.timeline-row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); align-items: start; }
+.timeline-row:first-child { border-top: none; }
+.timeline-min { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: var(--ec-red); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Estación 03 · Fugas de Datos */
+.breach-card-list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.breach-item { border: 1.5px solid var(--rule-strong); background: var(--paper-elevated); padding: 16px 18px; }
+.breach-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 10px; }
+.breach-source { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; }
+.breach-year { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; background: var(--black); color: var(--white); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.data-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rule-strong); background: var(--paper-card); }
+.data-tag.tag-critical { border-color: var(--ec-red); color: var(--ec-red); }
+
+.hash-proof-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; border: 1.5px solid var(--rule-strong); background: var(--paper-elevated); padding: 16px; }
+@media (min-width: 720px) { .hash-proof-grid { grid-template-columns: 1fr 2fr; } }
+.hash-box { font-family: var(--font-mono); font-size: 0.85rem; word-break: break-all; padding: 8px 10px; background: var(--paper-card); border: 1px solid var(--rule-mid); margin-top: 6px; }
+.hash-sent { border-left: 4px solid var(--ec-gold); font-weight: 800; }
+.hash-local { border-left: 4px solid var(--ec-green); }
+
+.canary-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.86rem; }
+.canary-table th, .canary-table td { border-top: 1px solid var(--rule); padding: 11px 8px; text-align: left; vertical-align: middle; }
+.canary-table thead th { border-top: none; border-bottom: 1.5px solid var(--rule-strong); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+.status-pill { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rule-strong); display: inline-block; }
+.status-leaked { background: var(--ec-red); border-color: var(--ec-red); color: #ffffff; }
+.status-watching { background: var(--paper-elevated); color: var(--ink); }
+
+/* Estación 04 · Forense y Estación 05 · Escuela / Cartel A4 */
+.dropzone { border: 2px dashed var(--rule-strong); background: var(--paper-elevated); padding: 28px 20px; text-align: center; }
+.dropzone-actions { justify-content: center; }
+.video-preview { width: 100%; max-width: 420px; border: 2px solid var(--rule-strong); background: #000000; display: block; margin: 14px auto; }
+.quiz-card { border: 2px solid var(--rule-strong); background: var(--paper-elevated); padding: 22px; margin: 16px 0; font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.5; }
+canvas.preview-canvas { width: 100%; max-width: 340px; height: auto; border: 1px solid var(--rule-strong); background: #ffffff; display: block; }
+
+/* Impresión */
+@media print {
+  @page { margin: 1.4cm; }
+  body { background: #ffffff; background-image: none; color: #000000; font-size: 10.5pt; }
+  .coord-strip, .masthead-tools, .stations-nav, .sub-tabs, .btn-row, .specimens-strip, .filter-pills, .canvas-preview-wrap { display: none !important; }
+  .masthead { position: static; }
+  pre.code-block { background: #f5f5f5; color: #000000; border: 1px solid #000; max-height: none; white-space: pre-wrap; }
+}

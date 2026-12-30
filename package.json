@@ -1,0 +1,20 @@
+{
+  "name": "escudo-digital-ec",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Escudo Digital Ecuador (by ONYXGROUP) — Defensa ciudadana en 5 estaciones: anti-estafas, protocolo Ya caí, rastreo de fugas de datos (XON + HIBP k-Anonymity + Canary), herramientas forenses y cumplimiento LOPDP 2026.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "node --test tests/*.test.js",
+    "prepare-logo": "python3 scripts/prepare-logo.py"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

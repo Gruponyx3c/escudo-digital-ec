@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-28",
+  "country": "EC",
+  "official_gov_suffixes": [
+    ".gob.ec",
+    ".mil.ec"
+  ],
+  "official_trusted_domains": [
+    "spdp.gob.ec",
+    "ecucert.gob.ec",
+    "registrocivil.gob.ec",
+    "sri.gob.ec",
+    "iess.gob.ec",
+    "ant.gob.ec",
+    "fiscalia.gob.ec",
+    "equifax.com.ec",
+    "rdap.registry.ec",
+    "rdap.org",
+    "pichincha.com",
+    "bancopichincha.com",
+    "bancodelpacifico.com",
+    "produbanco.com.ec",
+    "bancoguayaquil.com",
+    "bolivariano.com",
+    "bancodelaustro.com",
+    "oscus.coop",
+    "coopjep.fin.ec"
+  ],
+  "incident_status": {
+    "badge": "Estado verificado · 28 de diciembre de 2026",
+    "entity": "Registro Civil del Ecuador (DIGERCIC)",
+    "lead": "Resumen basado en el comunicado oficial emitido el 27 de diciembre de 2026 tras el incidente en su infraestructura tecnológica:",
+    "boxes": [
+      {
+        "title": "Suspendidos",
+        "tone": "dark",
+        "detail": "Emisión de cédulas, pasaportes, Agencia Virtual y trámites en consulados."
+      },
+      {
+        "title": "Activos",
+        "tone": "light",
+        "detail": "Inscripciones de nacimientos y defunciones."
+      },
+      {
+        "title": "Contingencia",
+        "tone": "subtle",
+        "detail": "Cédulas caducadas con vigencia extendida hasta el 31 de enero de 2027."
+      }
+    ],
+    "note": "Los reclamos externos sobre volúmenes de filtración biométrica no han sido confirmados oficialmente hasta la fecha."
+  },
+  "directory": [
+    {
+      "id": "regla-gob-ec",
+      "category": "Reglas de Dominio",
+      "title": "Regla oficial .gob.ec y .mil.ec",
+      "domain": ".gob.ec / .mil.ec",
+      "description": "En Ecuador, los dominios .gob.ec y .mil.ec son de uso exclusivo para instituciones públicas y militares. Si un mensaje pide trámites estatales en un .com, .xyz o .net, desconfía."
+    },
+    {
+      "id": "spdp",
+      "category": "Estado y Control",
+      "title": "Superintendencia de Protección de Datos Personales (SPDP)",
+      "domain": "spdp.gob.ec",
+      "description": "Portal oficial para consultar normativa LOPDP, resoluciones sobre biometría (Res. SPDP-SPD-2026-0039-R / 0040-R) y presentar denuncias formales."
+    },
+    {
+      "id": "ecucert",
+      "category": "Estado y Control",
+      "title": "EcuCERT — Respuesta a Incidentes (CSIRT)",
+      "domain": "ecucert.gob.ec",
+      "description": "Canal oficial de alertas, boletines técnicos y notificación de incidentes de ciberseguridad en el Ecuador."
+    },
+    {
+      "id": "registrocivil",
+      "category": "Estado y Control",
+      "title": "Registro Civil del Ecuador (DIGERCIC)",
+      "domain": "registrocivil.gob.ec",
+      "description": "Portal oficial de identidad y estado civil. Nunca solicita códigos OTP, contraseñas bancarias ni pagos por enlaces acortados o dominios externos."
+    },
+    {
+      "id": "sri-iess",
+      "category": "Estado y Control",
+      "title": "SRI, IESS, ANT y Fiscalía General del Estado",
+      "domain": "sri.gob.ec · iess.gob.ec · ant.gob.ec · fiscalia.gob.ec",
+      "description": "Trámites tributarios, seguridad social, licencias y denuncias deben ingresarse tecleando manualmente la dirección .gob.ec en el navegador."
+    },
+    {
+      "id": "equifax",
+      "category": "Crédito",
+      "title": "Equifax Ecuador — Mis Créditos",
+      "domain": "equifax.com.ec/miscreditos",
+      "description": "Portal oficial para consultar tu historial crediticio y detectar movimientos inusuales. Nunca confíes en mensajes que prometen \"limpiar el buró\"."
+    },
+    {
+      "id": "rdap",
+      "category": "Reglas de Dominio",
+      "title": "Verificación pública de dominios (RDAP)",
+      "domain": "rdap.registry.ec / rdap.org",
+      "description": "Permite verificar de forma pública la fecha de creación y estado de un dominio. Un portal de trámites creado hace pocos días es una señal fuerte de estafa."
+    }
+  ]
+}

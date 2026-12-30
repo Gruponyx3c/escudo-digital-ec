@@ -1,0 +1,70 @@
+name: CI · Verificación y Seguridad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas unitarias
+        run: npm test
+
+      - name: Validar sintaxis de feeds JSON oficiales
+        run: |
+          node -e 'JSON.parse(require("fs").readFileSync("public/data/official_domains_ec.json","utf8"))'
+          node -e 'JSON.parse(require("fs").readFileSync("public/data/scam_rules_ec.json","utf8"))'
+
+      - name: Auditoría estática XSS / CSP / Tipografía pura
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            function walk(dir) {
+              let out = [];
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) out = out.concat(walk(full));
+                else out.push(full);
+              }
+              return out;
+            }
+            const files = ["index.html", ...walk("src")];
+            const bad = [
+              { name: "innerHTML/outerHTML", re: /\.(?:innerHTML|outerHTML)\s*=/ },
+              { name: "insertAdjacentHTML", re: /\.insertAdjacentHTML\s*\(/ },
+              { name: "document.write", re: /document\.write\s*\(/ },
+              { name: "inline <svg>", re: /<svg\b/i },
+              { name: "inline style=", re: /\sstyle="/i }
+            ];
+            let failed = false;
+            for (const f of files) {
+              const txt = fs.readFileSync(f, "utf8");
+              for (const b of bad) {
+                if (b.re.test(txt)) {
+                  console.error(`Violación [${b.name}] en ${f}`);
+                  failed = true;
+                }
+              }
+            }
+            if (failed) process.exit(1);
+            console.log("Auditoría estática aprobada en", files.length, "archivos.");
+          '
+
+      - name: Compilar build de producción
+        run: npm run build

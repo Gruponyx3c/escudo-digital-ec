@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escudo Digital Ecuador — Latitud 0 · ONYXGROUP</title>
+  <meta
+    name="description"
+    content="Escudo Digital Ecuador (by ONYXGROUP). Plataforma ciudadana de defensa digital desde la Mitad del Mundo: escáner anti-estafas, protocolo Ya caí, rastreo de fugas de datos (XposedOrNot + HIBP k-Anonymity + Correo Trampa), validador Cédula/RUC, comprobantes, QR y LOPDP 2026."
+  />
+  <meta name="theme-color" content="#141311" />
+  <meta property="og:title" content="Escudo Digital Ecuador — Latitud 0 · ONYXGROUP" />
+  <meta
+    property="og:description"
+    content="Defensa digital ciudadana para todo el Ecuador: 5 estaciones, privacidad por diseño, voz local en español y cumplimiento LOPDP 2026."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og-image.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/css/tokens.css" />
+  <link rel="stylesheet" href="./src/css/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <!-- Filete tricolor constitucional (2:1:1) -->
+  <div class="tricolor-bar" aria-hidden="true">
+    <span class="tri-gold"></span>
+    <span class="tri-blue"></span>
+    <span class="tri-red"></span>
+  </div>
+
+  <!-- Banda de coordenadas Mitad del Mundo -->
+  <div class="coord-strip" role="status">
+    <div class="coord-strip-inner">
+      <span><span class="coord-dot" aria-hidden="true"></span>00°00'00" S · 78°27'21" W · Mitad del Mundo · Ecuador</span>
+      <span>5 Estaciones · Privacidad por Diseño · Funciona Sin Megas</span>
+    </div>
+  </div>
+
+  <!-- Masthead arquitectónico con logotipo real ONYXGROUP -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <img
+          class="brand-owl"
+          src="./assets/owl-dark.png"
+          alt="Logotipo oficial búho ONYXGROUP"
+          width="42"
+          height="42"
+          decoding="async"
+        />
+        <div class="brand-lockup">
+          <span class="brand-name">Escudo Digital Ecuador</span>
+          <span class="brand-sub">Por ONYXGROUP · Defensa ciudadana · Latitud 0</span>
+        </div>
+      </div>
+
+      <div class="masthead-tools">
+        <button id="btnSpeakGuide" class="util-btn" type="button" aria-pressed="false">Escuchar guía</button>
+        <button id="btnToggleLarge" class="util-btn" type="button" aria-pressed="false">A+ Letra grande</button>
+        <button id="btnToggleContrast" class="util-btn" type="button" aria-pressed="false">Obsidiana 21:1</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero Monumental Mitad del Mundo -->
+    <section class="monument-hero" aria-label="Presentación Mitad del Mundo">
+      <div>
+        <div class="hero-kicker">Antes · Emergencia · Fugas de Datos · Forense · Ley LOPDP</div>
+        <h1 class="hero-display">Desde la <em>Latitud 0</em>, verifica antes de confiar.</h1>
+        <p class="hero-lead">
+          Para cualquier ciudadano en Ecuador: revisa mensajes, enlaces y correos falsos con ocultación automática de cédulas, actúa en los primeros 15 minutos si ya caíste, rastrea <strong>en qué plataforma se filtraron tus datos</strong>, valida Cédula/RUC, comprobantes y códigos QR.
+        </p>
+      </div>
+
+      <!-- Placa Arquitectónica del Monumento a la Mitad del Mundo -->
+      <aside class="obelisk-plaque" aria-label="Placa de coordenadas Mitad del Mundo">
+        <span class="obelisk-cap-1" aria-hidden="true"></span>
+        <span class="obelisk-cap-2" aria-hidden="true"></span>
+        <span class="obelisk-cap-3" aria-hidden="true"></span>
+        <div class="obelisk-body">
+          <div class="obelisk-lat">
+            <span>00°00'00"</span>
+            <span class="obelisk-lat-unit">LATITUD 0</span>
+          </div>
+          <div class="obelisk-meta">
+            <div>Monumento<strong>Mitad del Mundo</strong></div>
+            <div>Arquitectura<strong>5 Estaciones Reales</strong></div>
+            <div>Fugas de Datos<strong>XON + HIBP + Canary</strong></div>
+            <div>Estándar<strong>LOPDP 2026 · EC</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Eje Ecuatorial -->
+    <div class="equator-ruler" aria-hidden="true">
+      <span>Hemisferio Norte · 79°W</span>
+      <span class="equator-center">00°00'00" · Eje de Verificación y Defensa Ciudadana</span>
+      <span>77°W · Hemisferio Sur</span>
+    </div>
+
+    <!-- Navegación en 5 Estaciones Ecuatoriales -->
+    <nav class="stations-nav" role="tablist" aria-label="Estaciones de Escudo Digital Ecuador">
+      <button
+        class="station-btn"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-scanner"
+        id="tab-scanner"
+        type="button"
+      >
+        <span class="station-num">Estación 01 · Antes</span>
+        <div>
+          <span class="station-title">Verificar</span>
+          <span class="station-desc">SMS, enlaces, correos y escudo PII</span>
+        </div>
+      </button>
+
+      <button
+        class="station-btn station-panic"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-panic"
+        id="tab-panic"
+        type="button"
+        tabindex="-1"
+      >
+        <span class="station-num">Estación 02 · Urgente</span>
+        <div>
+          <span class="station-title">Ya caí / Pánico</span>
+          <span class="station-desc">Plan 15 min + Guía SÍ/NO</span>
+        </div>
+      </button>
+
+      <button
+        class="station-btn station-leaks"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-leaks"
+        id="tab-leaks"
+        type="button"
+        tabindex="-1"
+      >
+        <span class="station-num">Estación 03 · Fugas</span>
+        <div>
+          <span class="station-title">Fugas de Datos</span>
+          <span class="station-desc">Dónde fue tu fuga, clave y trampa +</span>
+        </div>
+      </button>
+
+      <button
+        class="station-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-forensics"
+        id="tab-forensics"
+        type="button"
+        tabindex="-1"
+      >
+        <span class="station-num">Estación 04 · Forense</span>
+        <div>
+          <span class="station-title">Cédula, QR y .gob.ec</span>
+          <span class="station-desc">Módulo 10/11, pagos, QR y directorio</span>
+        </div>
+      </button>
+
+      <button
+        class="station-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-school"
+        id="tab-school"
+        type="button"
+        tabindex="-1"
+      >
+        <span class="station-num">Estación 05 · Ley</span>
+        <div>
+          <span class="station-title">Escuela y LOPDP</span>
+          <span class="station-desc">5 casos, Cartel A4 y plazos 2026</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ================================================================
+         ESTACIÓN 01 · REVISAR MENSAJE, ENLACE O CORREO FALSO + ESCUDO PII
+         ================================================================ -->
+    <section id="panel-scanner" class="tab-panel active" role="tabpanel" aria-labelledby="tab-scanner">
+      <div class="surface-ledger">
+        <label class="field-label" for="scanInput">Paso 01 · Pega o escribe el mensaje de WhatsApp, SMS, enlace o correo sospechoso</label>
+        <textarea
+          id="scanInput"
+          class="scanner-input"
+          placeholder="Toca «Pegar mensaje» o escribe aquí el texto o correo sospechoso que recibiste..."
+        ></textarea>
+
+        <div class="btn-row mt-3">
+          <button id="btnAnalyze" class="btn btn-primary" type="button">Revisar si es estafa</button>
+          <button id="btnPaste" class="btn" type="button">Pegar mensaje</button>
+          <button id="btnClear" class="btn btn-ghost" type="button">Limpiar</button>
+        </div>
+
+        <div id="scannerNotice" class="inline-notice" role="status" aria-live="polite"></div>
+
+        <div class="specimens-strip">
+          <span class="specimens-label">Probar caso real:</span>
+          <button class="specimen-link" type="button" data-example="emailScam">Correo @gmail suplantando Registro Civil + cédula</button>
+          <button class="specimen-link" type="button" data-example="regcivil">Falso Registro Civil (.xyz)</button>
+          <button class="specimen-link" type="button" data-example="bank">SMS bancario (bit.ly)</button>
+          <button class="specimen-link" type="button" data-example="homograph">Homógrafo / IP con @</button>
+          <button class="specimen-link" type="button" data-example="official">Aviso oficial spdp.gob.ec</button>
+        </div>
+      </div>
+
+      <!-- Veredicto ciudadano + Escudo PII + Dossier técnico desplegable -->
+      <article id="resultSection" class="verdict-monument hidden" tabindex="-1" aria-live="assertive">
+        <div class="verdict-header">
+          <div>
+            <div id="riskBadge" class="verdict-kicker">VEREDICTO</div>
+            <h2 id="riskWord" class="verdict-word">Resultado</h2>
+            <p id="riskSummary" class="mt-2"></p>
+            <div id="riskMeterTicks" class="risk-meter-ticks" aria-hidden="true"></div>
+          </div>
+          <div class="verdict-score-block">
+            <div class="verdict-score-num"><span id="riskScore">0</span><span class="muted small">/100</span></div>
+            <div class="mono small muted">ÍNDICE DE RIESGO</div>
+          </div>
+        </div>
+
+        <!-- Alerta automática de datos personales detectados (PII Shield) -->
+        <div id="piiBanner" class="pii-alert hidden" role="status"></div>
+
+        <div class="citizen-guidance">
+          <div>
+            <h3 class="guidance-subhead">Por qué decimos esto</h3>
+            <ul id="plainReasonsList" class="plain-reasons"></ul>
+          </div>
+          <div>
+            <h3 class="guidance-subhead">Qué debes hacer ahora</h3>
+            <ol id="plainStepsList" class="plain-steps"></ol>
+          </div>
+        </div>
+
+        <div class="btn-row mt-4">
+          <button id="btnSpeakResult" class="btn btn-primary" type="button" aria-pressed="false">Escuchar resultado en voz alta</button>
+          <button id="btnGenerateCard" class="btn" type="button">Tarjeta PNG para WhatsApp</button>
+          <button id="btnCopyFamilyAlert" class="btn" type="button">Copiar aviso limpio (sin PII)</button>
+          <button id="btnCopyJson" class="btn btn-ghost btn-sm" type="button">Copiar JSON</button>
+          <button id="btnPrintReport" class="btn btn-ghost btn-sm" type="button">Imprimir</button>
+        </div>
+
+        <div id="exportNotice" class="inline-notice" role="status" aria-live="polite"></div>
+
+        <div id="canvasWrap" class="canvas-preview-wrap hidden">
+          <canvas id="warningCanvas" width="1080" height="1350"></canvas>
+          <div class="btn-row">
+            <button id="btnDownloadPng" class="btn btn-primary btn-sm" type="button">Descargar PNG</button>
+            <button id="btnSharePng" class="btn btn-sm" type="button">Compartir archivo</button>
+          </div>
+        </div>
+
+        <details id="techDrawer" class="tech-details-drawer">
+          <summary>
+            <span>Ver ficha técnica · Señales heurísticas, URL desarmada y DNS/RDAP</span>
+            <span class="mono small muted">+ / −</span>
+          </summary>
+
+          <div class="dossier-grid">
+            <div class="dossier-col-left">
+              <h3 class="guidance-subhead">Señales técnicas detectadas</h3>
+              <div id="signalsList"></div>
+            </div>
+
+            <div class="dossier-col-right">
+              <div id="urlDetailsCard" class="hidden">
+                <h3 class="guidance-subhead">URL principal (desarmada / no clicable)</h3>
+                <table class="tech-table" id="urlTechTable"></table>
+                <div class="btn-row mt-3">
+                  <button id="btnCheckDomain" class="btn btn-sm" type="button">Consultar DNS (DoH) + RDAP</button>
+                </div>
+                <p class="small muted mt-2">
+                  Opcional: solo envía el <strong>nombre del dominio</strong> (nunca tu mensaje) a Cloudflare DNS / Google DNS y <span class="mono">rdap.registry.ec</span> / <span class="mono">rdap.org</span>.
+                </p>
+                <div id="domainCheckNotice" class="inline-notice" role="status" aria-live="polite"></div>
+                <div id="domainCheckGrid" class="domain-check-results hidden"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- Radar Semanal de Estafas en Ecuador -->
+      <section class="editorial-block">
+        <div class="block-heading">
+          <h2 class="block-title">Radar de estafas activas en Ecuador · Semana actual</h2>
+          <span class="mono small muted">24 provincias · Verificado por comunidad</span>
+        </div>
+        <div class="radar-grid">
+          <article class="radar-item">
+            <div>
+              <span class="radar-kicker">Alerta 01 · Registro Civil</span>
+              <h3 class="mt-2">Bloqueo de cédula o correo @gmail falso</h3>
+              <p class="small muted mt-2">Piden código dactilar y OTP en dominios <span class="mono">.xyz</span> o correos gratuitos. El portal real es <span class="mono">registrocivil.gob.ec</span>.</p>
+            </div>
+            <button class="btn btn-sm" type="button" data-example="emailScam">Probar en el escáner</button>
+          </article>
+
+          <article class="radar-item">
+            <div>
+              <span class="radar-kicker">Alerta 02 · Banca y Cooperativas</span>
+              <h3 class="mt-2">SMS de cuenta suspendida con bit.ly</h3>
+              <p class="small muted mt-2">Ocultan páginas clonadas con acortadores para robar usuario, clave y token bancario.</p>
+            </div>
+            <button class="btn btn-sm" type="button" data-example="bank">Probar en el escáner</button>
+          </article>
+
+          <article class="radar-item">
+            <div>
+              <span class="radar-kicker">Alerta 03 · IESS / ANT</span>
+              <h3 class="mt-2">Devolución inmediata o multa urgente</h3>
+              <p class="small muted mt-2">Usan direcciones IP directas, símbolo <span class="mono">@</span> o letras imitadas fuera de <span class="mono">.gob.ec</span>.</p>
+            </div>
+            <button class="btn btn-sm" type="button" data-example="homograph">Probar en el escáner</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Historial local -->
+      <section class="editorial-block">
+        <div class="block-heading">
+          <div>
+            <h2 class="block-title">Historial local (últimos 5 análisis)</h2>
+            <p class="small muted mt-2">Solo guarda fecha, dominio desarmado y puntaje en tu navegador. Jamás almacena el mensaje completo.</p>
+          </div>
+          <button id="btnClearHistory" class="btn btn-ghost btn-sm" type="button">Borrar historial</button>
+        </div>
+        <div id="historyList"></div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         ESTACIÓN 02 · PROTOCOLO «YA CAÍ» (15 MIN) + MODO PÁNICO SÍ / NO
+         ================================================================ -->
+    <section id="panel-panic" class="tab-panel" role="tabpanel" aria-labelledby="tab-panic">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" type="button" data-sub02="yaca">Protocolo «Ya caí» (Primeros 15 minutos)</button>
+        <button class="sub-tab-btn" type="button" data-sub02="panico">Me están llamando AHORA (Guía SÍ / NO)</button>
+      </div>
+
+      <div id="sub02-yaca" class="surface-ledger">
+        <div class="guidance-subhead">Contención inmediata · Marca exactamente qué entregaste o hiciste</div>
+        <h2 class="section-h2">Genera tu plan de emergencia para los próximos 15 minutos.</h2>
+        <div class="check-grid" id="compromiseChecks">
+          <label class="check-card"><input type="checkbox" value="otp" /><span>Entregué un código SMS / OTP o código de 6 dígitos de WhatsApp</span></label>
+          <label class="check-card"><input type="checkbox" value="bank" /><span>Ingresé mi usuario, clave bancaria o datos de tarjeta en un enlace</span></label>
+          <label class="check-card"><input type="checkbox" value="id" /><span>Envié foto de mi cédula, selfie o código dactilar</span></label>
+          <label class="check-card"><input type="checkbox" value="transfer" /><span>Realicé una transferencia o pago a un desconocido</span></label>
+          <label class="check-card"><input type="checkbox" value="apk" /><span>Descargué o instalé una aplicación (.apk) fuera de Play Store</span></label>
+        </div>
+        <div class="btn-row">
+          <button id="btnBuildEmergencyPlan" class="btn btn-danger" type="button">Generar mi plan de 15 minutos</button>
+          <button id="btnSpeakEmergency" class="btn" type="button">Escuchar plan en voz alta</button>
+        </div>
+        <div id="emergencyPlanOut" class="hidden mt-4"></div>
+      </div>
+
+      <div id="sub02-panico" class="surface-ledger hidden">
+        <div class="block-heading">
+          <span class="mono small muted">RESPUESTA EN VIVO ANTE LLAMADAS O CHATS SIN ENLACE</span>
+          <button id="btnPanicReset" class="btn btn-ghost btn-sm" type="button">Reiniciar preguntas</button>
+        </div>
+        <div id="panicContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ESTACIÓN 03 · RASTREO DE FUGAS DE DATOS (XON + HIBP + CANARY +)
+         ================================================================ -->
+    <section id="panel-leaks" class="tab-panel" role="tabpanel" aria-labelledby="tab-leaks">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" type="button" data-sub03="email">01 · Rastreo por Correo (Dónde fue la fuga)</button>
+        <button class="sub-tab-btn" type="button" data-sub03="password">02 · Contraseña Filtrada (k-Anonymity)</button>
+        <button class="sub-tab-btn" type="button" data-sub03="canary">03 · Correo Trampa (+) Fugas Locales EC</button>
+      </div>
+
+      <div id="sub03-email" class="surface-ledger">
+        <div class="guidance-subhead">Motor 1 · Índice público open-source XposedOrNot (+800 brechas / 11.7B+ registros)</div>
+        <h2 class="section-h2">Descubre si tu correo fue vulnerado y en qué plataforma ocurrió la fuga.</h2>
+        <p class="small muted">
+          Muestra el origen exacto del servicio vulnerado, el año de la brecha, qué datos se expusieron (contraseña, teléfono, dirección, etc.) y un plan de acción inmediato.
+        </p>
+
+        <div class="mt-3">
+          <label class="field-label" for="breachEmailInput">Correo electrónico a verificar</label>
+          <input id="breachEmailInput" type="email" autocomplete="off" spellcheck="false" placeholder="ejemplo: tunombre@gmail.com" />
+        </div>
+
+        <div class="btn-row mt-3">
+          <button id="btnCheckEmailBreach" class="btn btn-primary" type="button">Rastrear fugas en vivo</button>
+          <button id="btnEmailBreachDemo" class="btn" type="button">Ver informe de demostración (caso real)</button>
+          <button id="btnEmailBreachCleanDemo" class="btn btn-ghost" type="button">Simular correo limpio</button>
+        </div>
+
+        <div id="emailBreachNotice" class="inline-notice" role="status" aria-live="polite"></div>
+        <div id="emailBreachOut" class="hidden"></div>
+
+        <div class="privacy-box">
+          <strong>Transparencia legal y privacidad (LOPDP / COIP Ecuador):</strong> Escudo Digital Ecuador jamás almacena tu correo ni aloja bases de datos robadas. Solo al presionar «Rastrear fugas en vivo» tu navegador consulta la API pública <span class="mono">api.xposedornot.com</span>. Para detectar fugas de empresas locales de Ecuador, usa la pestaña <strong>03 · Correo Trampa (+)</strong>.
+        </div>
+      </div>
+
+      <div id="sub03-password" class="surface-ledger hidden">
+        <div class="guidance-subhead">Motor 2 · Criptografía k-Anonymity real (SHA-1 local + Have I Been Pwned Range API)</div>
+        <h2 class="section-h2">Comprueba si tu contraseña apareció en filtraciones sin enviarla jamás.</h2>
+        <p class="small muted">
+          Tu navegador calcula el hash SHA-1 localmente, envía <strong>únicamente los primeros 5 caracteres</strong> con cabecera <span class="mono">Add-Padding: true</span> y busca coincidencia dentro de tu dispositivo.
+        </p>
+
+        <div class="mt-3">
+          <label class="field-label" for="pwnedPassInput">Contraseña a auditar (se borra automáticamente al cambiar de estación)</label>
+          <div class="two-col two-col-start">
+            <div>
+              <input id="pwnedPassInput" type="password" autocomplete="new-password" placeholder="Escribe una contraseña o prueba un ejemplo abajo" />
+              <div class="btn-row mt-3">
+                <button id="btnCheckPassword" class="btn btn-primary" type="button">Verificar con k-Anonymity</button>
+                <button id="btnTogglePassVis" class="btn btn-sm" type="button">Mostrar</button>
+                <button id="btnClearPass" class="btn btn-ghost btn-sm" type="button">Borrar</button>
+              </div>
+              <div class="specimens-strip">
+                <span class="specimens-label">Pruebas seguras:</span>
+                <button class="specimen-link" type="button" data-pass-sample="password123">Clave filtrada clásica (password123)</button>
+                <button class="specimen-link" type="button" data-pass-sample="ecuador2024">Patrón débil Ecuador (ecuador2024)</button>
+                <button class="specimen-link" type="button" data-pass-sample="MitadDelMundo#00Latitud!94k">Frase fuerte aleatoria</button>
+              </div>
+            </div>
+            <div id="passLocalAuditBox"></div>
+          </div>
+        </div>
+
+        <div id="passNotice" class="inline-notice" role="status" aria-live="polite"></div>
+        <div id="passBreachOut" class="hidden"></div>
+      </div>
+
+      <div id="sub03-canary" class="surface-ledger hidden">
+        <div class="guidance-subhead">Motor 3 · Rastreo forense de empresas locales en Ecuador (Gmail · Outlook · iCloud · Proton)</div>
+        <h2 class="section-h2">Correo Trampa (+): descubre exactamente qué empresa vendió o filtró tus datos.</h2>
+        <p class="small muted">
+          Regístrate en tiendas, farmacias o cooperativas usando un alias con <span class="mono">+</span> (ej. <span class="mono">tunombre+tienda@gmail.com</span>). Si te llega spam dirigido a ese alias, identificas al origen exacto y generas un reclamo formal ARCO / SPDP (LOPDP).
+        </p>
+
+        <div class="two-col two-col-start mt-4">
+          <div>
+            <div class="guidance-subhead">Paso 1 · Crear y registrar un correo trampa</div>
+            <label class="field-label" for="canaryBaseEmail">Tu correo principal</label>
+            <input id="canaryBaseEmail" type="email" placeholder="ej: maria.lopez@gmail.com" />
+            <label class="field-label mt-3" for="canaryEntity">Empresa, comercio o institución</label>
+            <input id="canaryEntity" type="text" placeholder="ej: Farmacia Centro Quito, Cooperativa X" />
+            <div class="btn-row mt-3">
+              <button id="btnGenCanary" class="btn btn-primary" type="button">Generar y guardar alias</button>
+              <button id="btnLoadCanaryDemos" class="btn btn-ghost btn-sm" type="button">Cargar 2 ejemplos</button>
+            </div>
+            <div id="canaryGenNotice" class="inline-notice" role="status" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <div class="guidance-subhead">Paso 2 · «Me llegó spam o estafa»: identificar culpable</div>
+            <label class="field-label" for="canarySuspectInput">Pega la dirección «Para:» del correo no deseado</label>
+            <input id="canarySuspectInput" type="email" placeholder="ej: maria.lopez+tiendaelectronica@gmail.com" />
+            <div class="btn-row mt-3">
+              <button id="btnTraceCanary" class="btn btn-danger" type="button">Identificar origen y redactar reclamo SPDP</button>
+            </div>
+            <div id="canaryTraceOut" class="mt-3"></div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="block-heading">
+            <span class="guidance-subhead">Bitácora local de correos trampa (guardada solo en este navegador)</span>
+            <button id="btnClearCanaries" class="btn btn-ghost btn-sm" type="button">Vaciar bitácora</button>
+          </div>
+          <div id="canaryListWrap"></div>
+        </div>
+
+        <div id="spdpClaimWrap" class="hidden mt-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ESTACIÓN 04 · FORENSE (CÉDULA/RUC · PAGOS · QR) + PORTALES .GOB.EC
+         ================================================================ -->
+    <section id="panel-forensics" class="tab-panel" role="tabpanel" aria-labelledby="tab-forensics">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" type="button" data-sub04="cedula">Cédula y RUC EC</button>
+        <button class="sub-tab-btn" type="button" data-sub04="receipt">Comprobantes (EXIF/PNG)</button>
+        <button class="sub-tab-btn" type="button" data-sub04="qr">Escáner QR</button>
+        <button class="sub-tab-btn" type="button" data-sub04="directory">Portales .gob.ec y Plan (11 pasos)</button>
+      </div>
+
+      <div id="sub04-cedula" class="surface-ledger">
+        <div class="guidance-subhead">Algoritmo oficial Registro Civil / SRI (Módulo 10 y Módulo 11 · 24 Provincias)</div>
+        <h2 class="section-h2">Comprueba si una Cédula o RUC ecuatoriano es matemáticamente válido.</h2>
+        <p class="small muted">Detecta números de cédula o RUC inventados enviados por desconocidos en WhatsApp o Marketplace. Cero consultas externas.</p>
+
+        <label class="field-label mt-3" for="ecIdInput">Número de Cédula (10 dígitos) o RUC (13 dígitos)</label>
+        <div class="two-col two-col-start">
+          <div>
+            <input id="ecIdInput" type="text" inputmode="numeric" maxlength="13" placeholder="Ej.: 1710034065 o 1790016919001" />
+            <div class="btn-row mt-3">
+              <button id="btnValidateId" class="btn btn-primary" type="button">Validar dígito verificador</button>
+            </div>
+            <div class="specimens-strip">
+              <span class="specimens-label">Probar:</span>
+              <button class="specimen-link" type="button" data-id-sample="1710034065">Cédula válida Pichincha (1710034065)</button>
+              <button class="specimen-link" type="button" data-id-sample="1790016919001">RUC sociedad válido (1790016919001)</button>
+              <button class="specimen-link" type="button" data-id-sample="1712345678">Cédula inventada falsa (1712345678)</button>
+            </div>
+          </div>
+          <div id="idResultBox"></div>
+        </div>
+      </div>
+
+      <div id="sub04-receipt" class="surface-ledger hidden">
+        <div class="guidance-subhead">Lectura binaria local en tu navegador · Tu imagen jamás sale de tu dispositivo</div>
+        <h2 class="section-h2">Inspector de comprobantes de transferencia (DeUna / Bancos).</h2>
+        <p class="small muted">Analiza cabeceras binarias reales (EXIF / XMP / chunks PNG) en busca de rastros de Photoshop, Canva, PicsArt, GIMP o Snapseed.</p>
+
+        <div class="dropzone mt-3">
+          <strong>Selecciona la imagen del comprobante (.jpg o .png)</strong>
+          <p class="small muted mt-2">Análisis forense básico 100% en memoria local. Nunca entregues mercadería hasta ver el saldo acreditado en tu propia app bancaria.</p>
+          <div class="btn-row dropzone-actions mt-3">
+            <label class="btn btn-primary btn-file-label">
+              Subir imagen de comprobante
+              <input id="receiptFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </label>
+            <button id="btnReceiptTamperedDemo" class="btn" type="button">Probar con PNG real alterado (firma Canva/Photoshop)</button>
+          </div>
+        </div>
+        <div id="receiptResultOut" class="mt-4 hidden"></div>
+      </div>
+
+      <div id="sub04-qr" class="surface-ledger hidden">
+        <div class="guidance-subhead">Decodificación local sin abrir el enlace · Protege contra QR falsos en multas y pagos</div>
+        <h2 class="section-h2">Escáner seguro de códigos QR (Anti-Quishing).</h2>
+        <p class="small muted">Usa la cámara o una foto para leer qué dirección esconde un QR y analizarla automáticamente con el motor local sin abrir el sitio.</p>
+
+        <div class="btn-row mt-3">
+          <button id="btnStartQrCam" class="btn btn-primary" type="button">Activar cámara para QR</button>
+          <button id="btnStopQrCam" class="btn btn-ghost hidden" type="button">Detener cámara</button>
+          <label class="btn btn-file-label">
+            Leer QR desde foto
+            <input id="qrImageInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="btnQrDemo" class="btn btn-sm" type="button">Simular QR falso de multa ANT</button>
+        </div>
+        <video id="qrVideo" class="video-preview hidden" playsinline muted></video>
+        <div id="qrStatusNotice" class="inline-notice" role="status" aria-live="polite"></div>
+        <div id="qrAnalysisOut" class="hidden"></div>
+      </div>
+
+      <div id="sub04-directory" class="hidden">
+        <article id="incidentStatusCard" class="bulletin"></article>
+
+        <div class="block-heading">
+          <h2 class="block-title">Entrar seguro · Directorio oficial verificado del Ecuador</h2>
+          <span class="mono small muted">Evita anuncios falsos en buscadores</span>
+        </div>
+
+        <label class="sr-only" for="dirSearch">Buscar en el directorio oficial</label>
+        <input
+          id="dirSearch"
+          class="editorial-search"
+          type="search"
+          placeholder="Buscar Registro Civil, SPDP, IESS, crédito, .gob.ec o RDAP..."
+        />
+
+        <div class="filter-pills" id="dirFilters">
+          <button class="pill-btn active" type="button" data-cat="Todos">Todos</button>
+          <button class="pill-btn" type="button" data-cat="Estado y Control">Estado y Control</button>
+          <button class="pill-btn" type="button" data-cat="Crédito">Crédito</button>
+          <button class="pill-btn" type="button" data-cat="Reglas de Dominio">Reglas de Dominio</button>
+        </div>
+
+        <div id="directoryGrid" class="dir-grid"></div>
+
+        <section class="editorial-block">
+          <div class="block-heading">
+            <div>
+              <h2 class="block-title">Plan ciudadano anti-suplantación (11 acciones)</h2>
+              <p class="small muted mt-2">El avance se guarda automáticamente solo en tu navegador.</p>
+            </div>
+            <div class="btn-row">
+              <button id="btnResetChecklist" class="btn btn-ghost btn-sm" type="button">Reiniciar lista</button>
+              <button id="btnPrintChecklist" class="btn btn-sm" type="button">Imprimir plan</button>
+            </div>
+          </div>
+
+          <div class="progress-spread">
+            <div id="progressText" class="progress-big">0%</div>
+            <div>
+              <div id="progressCount" class="mono small muted">0 de 11 acciones completadas</div>
+              <progress id="progressFill" class="progress-bar" max="100" value="0">0%</progress>
+            </div>
+            <span class="mono small muted">GUARDADO LOCAL</span>
+          </div>
+
+          <div id="checklistContainer"></div>
+
+          <div class="mt-4">
+            <div class="block-heading">
+              <h3 class="block-title">Mensaje corto listo para enviar a tu familia por WhatsApp</h3>
+              <button id="btnCopyWaMsg" class="btn btn-primary btn-sm" type="button">Copiar mensaje</button>
+            </div>
+            <textarea id="whatsappMsg" class="textarea-sans" readonly>Aviso preventivo (Escudo Digital Ecuador): ante estafas por SMS, llamadas y WhatsApp, protege tus cuentas hoy:
+1. Desactiva huella o rostro en apps sensibles y usa contraseña o PIN fuerte.
+2. Activa doble factor (2FA) con app autenticadora en bancos, correo y WhatsApp.
+3. No abras enlaces raros ni entregues códigos OTP, claves ni código dactilar.
+4. Verifica siempre que las páginas públicas del Ecuador terminen en .gob.ec.</textarea>
+            <div id="waNotice" class="inline-notice" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ESTACIÓN 05 · ESCUELA «¿CAERÍAS?» · CARTEL A4 · LOPDP 2026 Y EQUIPO
+         ================================================================ -->
+    <section id="panel-school" class="tab-panel" role="tabpanel" aria-labelledby="tab-school">
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab-btn active" type="button" data-sub05="quiz">Entrenador «¿Caerías?» (5 Casos EC)</button>
+        <button class="sub-tab-btn" type="button" data-sub05="poster">Cartel A4 Imprimible</button>
+        <button class="sub-tab-btn" type="button" data-sub05="lopdp">LOPDP 2026, JSON y Equipo</button>
+      </div>
+
+      <div id="sub05-quiz" class="surface-ledger">
+        <div class="block-heading">
+          <div>
+            <div class="guidance-subhead">Entrenamiento ciudadano para familias, negocios y colegios</div>
+            <h2 class="section-h2">¿Caerías en esta estafa?</h2>
+          </div>
+          <button id="btnQuizReset" class="btn btn-ghost btn-sm" type="button">Reiniciar prueba</button>
+        </div>
+        <div id="quizStage" class="mt-3"></div>
+      </div>
+
+      <div id="sub05-poster" class="surface-ledger hidden">
+        <div class="guidance-subhead">Hoja A4 en alta resolución (1240×1754 PNG) para pegar en mostrador, oficina o casa</div>
+        <h2 class="section-h2">Generador de Cartel Preventivo «Latitud 0».</h2>
+        <div class="two-col">
+          <div>
+            <label class="field-label" for="posterOwner">Nombre de tu negocio, tienda o familia</label>
+            <input id="posterOwner" type="text" value="Familia / Negocio Protegido — Ecuador" />
+          </div>
+          <div>
+            <label class="field-label" for="posterPhone">Teléfono de confianza / emergencia (opcional)</label>
+            <input id="posterPhone" type="text" placeholder="Ej.: Reverso de tarjeta o número de familiar" />
+          </div>
+        </div>
+        <div class="btn-row mt-3">
+          <button id="btnRenderPoster" class="btn btn-primary" type="button">Generar Cartel A4</button>
+          <button id="btnDownloadPoster" class="btn" type="button">Descargar PNG A4</button>
+        </div>
+        <div class="canvas-preview-wrap">
+          <canvas id="posterCanvas" class="preview-canvas" width="1240" height="1754"></canvas>
+        </div>
+      </div>
+
+      <div id="sub05-lopdp" class="hidden">
+        <div class="countdown-spread">
+          <div>
+            <span class="tag tag-inverted">Res. SPDP-SPD-2026-0039-R</span>
+            <h2 class="bulletin-title">Adecuación de sistemas biométricos existentes</h2>
+            <p class="small muted">Plazo límite para entidades en Ecuador que operan biometría: <strong>24 de septiembre de 2027</strong>.</p>
+          </div>
+          <div>
+            <div id="bioCountdown" class="countdown-number">--</div>
+            <div class="countdown-unit">Días restantes</div>
+          </div>
+        </div>
+
+        <section>
+          <div class="block-heading">
+            <h3 class="block-title">Calculadora de plazos legales LOPDP 2026 (Art. 43)</h3>
+          </div>
+          <label class="field-label" for="incidentDate">Fecha y hora de detección del incidente</label>
+          <input id="incidentDate" class="input-narrow" type="datetime-local" />
+          <div class="timeline-grid" id="calcResults"></div>
+        </section>
+
+        <section class="editorial-block">
+          <div class="block-heading">
+            <div>
+              <h3 class="block-title">Generador local de borradores de aviso LOPDP</h3>
+              <p class="small muted mt-2">Texto base editable generado en tu navegador con las fechas calculadas.</p>
+            </div>
+            <div class="btn-row">
+              <button id="btnCopyNotice" class="btn btn-primary btn-sm" type="button">Copiar borrador</button>
+              <button id="btnPrintNotice" class="btn btn-sm" type="button">Imprimir</button>
+            </div>
+          </div>
+
+          <div class="notice-form-grid">
+            <div>
+              <label class="field-label" for="noticeType">Tipo de comunicación</label>
+              <select id="noticeType">
+                <option value="spdp">Notificación de vulneración (SPDP / EcuCERT — 5 días)</option>
+                <option value="titulares">Aviso preventivo a titulares afectados</option>
+                <option value="arco">Solicitud ciudadana de derechos ARCO+ (15 días)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="noticeEntity">Entidad / Responsable del tratamiento</label>
+              <input id="noticeEntity" type="text" placeholder="Ej.: Empresa S.A. o Institución Pública" />
+            </div>
+          </div>
+
+          <label class="field-label" for="noticeOutput">Borrador editable</label>
+          <textarea id="noticeOutput" class="textarea-sans"></textarea>
+          <div id="lopdpNoticeStatus" class="inline-notice" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="editorial-block">
+          <div class="block-heading">
+            <h3 class="block-title">Reglas y dominios oficiales en vivo (JSON auditable)</h3>
+            <div class="btn-row">
+              <button id="btnDownloadRules" class="btn btn-primary btn-sm" type="button">Descargar scam_rules_ec.json</button>
+              <button id="btnDownloadDomains" class="btn btn-sm" type="button">Descargar official_domains_ec.json</button>
+            </div>
+          </div>
+          <pre id="rulesJsonViewer" class="code-block"></pre>
+        </section>
+
+        <section class="editorial-block">
+          <div class="block-heading">
+            <h3 class="block-title">Hoja de ruta abierta · ONYXGROUP Ecuador</h3>
+            <span class="mono small muted">ROADMAP.md · CONTRIBUTING.md · api/README.md</span>
+          </div>
+          <pre class="code-block">CAPA 1 · COMUNIDAD (sin programar)
+  ├── Actualizar scam_rules_ec.json y Radar semanal de Ecuador
+  ├── Verificar teléfonos y dominios reales en official_domains_ec.json
+  └── Grabar audios cortos humanos en español ecuatoriano y Kichwa
+
+CAPA 2 · FRONTEND PWA (5 Estaciones operativas)
+  ├── Arquitectura Latitud 0 · Mitad del Mundo (00°00'00")
+  ├── Anti-estafas + Escudo PII + Protocolo Ya caí + Rastreo de Fugas
+  └── Cédula/RUC + Inspector Comprobantes + QR + Cartel A4 + LOPDP 2026
+
+CAPA 3 · INGENIERO EN SISTEMAS (Fase 2)
+  ├── escudo-api (Cloudflare Workers/Hono o Rust/Axum · POST /v1/check)
+  ├── Proxy HIBP v3 k-Anonymity para correos + Bot de WhatsApp / Telegram
+  └── Caché RDAP/DNS sin CORS + cola moderada de reportes anónimos</pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="mono"><strong>ONYXGROUP</strong> · Escudo Digital Ecuador · 00°00'00" Mitad del Mundo</span>
+      <span>Herramienta preventiva ciudadana — no sustituye asesoría legal ni verificación oficial en .gob.ec.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
